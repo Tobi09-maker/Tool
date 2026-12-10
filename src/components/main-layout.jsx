@@ -58,7 +58,7 @@ export function MainLayout() {
               <BrandMark /><span className="text-base font-semibold tracking-tight">Toolbox</span>
             </Link>
             <div className="hidden lg:block" aria-hidden="true" />
-            <details className="mobile-account-menu group relative lg:hidden">
+            <details className="mobile-account-menu group relative order-3 lg:hidden">
               <summary aria-label={t('nav.profile')} className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-1.5 shadow-sm outline-none transition hover:border-primary/40 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden sm:px-2">
                 <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-600 text-xs font-semibold text-white">
                   {currentUser.avatar ? <img src={currentUser.avatar} alt="" className="size-full object-cover" /> : getInitials(currentUser.name)}
@@ -80,7 +80,7 @@ export function MainLayout() {
                 </span>
               </div>
             </details>
-            <HeaderControls />
+            <div className="order-2 ml-auto lg:ml-0"><HeaderControls /></div>
           </div>
           <nav aria-label={t('nav.label')} className="flex gap-2 overflow-x-auto px-4 pb-3 lg:hidden">
             <NavLinks layout="chips" isAdmin={currentUser?.role === 'admin'} />

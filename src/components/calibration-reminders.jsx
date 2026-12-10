@@ -42,7 +42,7 @@ export function CalibrationReminders({ tools }) {
   }, [])
 
   useEffect(() => {
-    const syncPermission = () => setPermission(getPermission())
+    const syncPermission = () => setPermission(getNotificationPermission())
     window.addEventListener('focus', syncPermission)
     window.addEventListener('toolbox-notification-permission', syncPermission)
     return () => {
