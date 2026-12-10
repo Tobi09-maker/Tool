@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, LogOut, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, UserRound } from 'lucide-react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
@@ -38,7 +38,7 @@ export function MainLayout() {
               <span className="block truncate text-sm font-medium text-white">{currentUser.name}</span>
               <span className="block truncate text-xs text-slate-400">{currentUser.department}</span>
             </span>
-            <ChevronUp className="ml-auto size-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            <ChevronDown className="ml-auto size-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="account-menu-panel absolute right-0 bottom-full left-0 z-30 mb-2 overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950/95 p-1.5 text-slate-100 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.8)] ring-1 ring-white/5 backdrop-blur-xl">
             <NavLink to="/profile" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-slate-200 transition-colors hover:bg-white/10 hover:text-white">
@@ -59,13 +59,14 @@ export function MainLayout() {
             </Link>
             <div className="hidden lg:block" aria-hidden="true" />
             <details className="mobile-account-menu group relative lg:hidden">
-              <summary aria-label={t('nav.profile')} className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-border bg-card shadow-sm outline-none transition hover:border-primary/40 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-                <span className="relative grid size-8 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-600 text-xs font-semibold text-white">
+              <summary aria-label={t('nav.profile')} className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-1.5 shadow-sm outline-none transition hover:border-primary/40 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden sm:px-2">
+                <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-600 text-xs font-semibold text-white">
                   {currentUser.avatar ? <img src={currentUser.avatar} alt="" className="size-full object-cover" /> : getInitials(currentUser.name)}
-                  <ChevronDown className="absolute right-0 bottom-0 size-3 rounded-full bg-background text-foreground group-open:rotate-180" aria-hidden="true" />
                 </span>
+                <span className="hidden max-w-28 truncate text-xs font-medium sm:block">{currentUser.name}</span>
+                <ChevronDown className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <div className="mobile-account-panel absolute top-full right-0 z-40 mt-2 w-52 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg shadow-slate-950/15">
+              <div className="mobile-account-panel absolute top-full right-0 z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg shadow-slate-950/15">
                 <div className="border-b border-border px-3 py-2">
                   <p className="truncate text-sm font-medium">{currentUser.name}</p>
                   <p className="truncate text-xs text-muted-foreground">{currentUser.department}</p>
