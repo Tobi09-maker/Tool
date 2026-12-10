@@ -1,0 +1,76 @@
+html.theme-transition,
+html.theme-transition * {
+  transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: ease;
+}
+
+#main :where(section, form, ul, ol, a).bg-card {
+  box-shadow: 0 12px 34px -28px rgb(15 23 42 / 35%);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+#main :where(section, form, ul, ol, a).bg-card:hover {
+  border-color: color-mix(in oklab, var(--border) 70%, var(--primary) 30%);
+  box-shadow: 0 16px 36px -27px color-mix(in oklab, var(--primary) 24%, transparent);
+}
+
+.interactive-card {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  animation: card-enter 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.interactive-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--border) 55%, var(--primary) 45%);
+  box-shadow: 0 18px 36px -24px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+
+.interactive-card:active { transform: translateY(-1px) scale(0.995); }
+
+@keyframes account-menu-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.account-menu[open] .account-menu-panel {
+  transform-origin: bottom center;
+  animation: account-menu-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mobile-account-menu[open] .mobile-account-panel {
+  transform-origin: top right;
+  animation: account-menu-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes control-icon-enter {
+  from { opacity: 0; transform: rotate(-45deg) scale(0.65); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+.control-icon-enter { display: inline-flex; animation: control-icon-enter 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.language-menu[open] .language-menu-panel { animation: account-menu-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+.app-frame {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card, #main :where(section, form, ul, ol, a).bg-card { transition: none; animation: none; }
+  .interactive-card:hover, .interactive-card:active { transform: none; }
+  .account-menu[open] .account-menu-panel, .mobile-account-menu[open] .mobile-account-panel, .control-icon-enter, .language-menu[open] .language-menu-panel { animation: none; }
+}
+
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea { font-size: 16px; }
+}
