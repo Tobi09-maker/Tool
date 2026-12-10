@@ -5,7 +5,8 @@ import { ToolDetailsForm } from '@/components/tool-details-form.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
 import { confirmToolPresent } from '@/helpers/tool-actions.js'
-import { Field, selectClassName } from '@/components/form-input.jsx'
+import { Field } from '@/components/form-input.jsx'
+import { ToolSelect } from '@/components/shared-controls/tool-select.jsx'
 
 export function UserRegisterPage() {
   const { t } = useApp()
@@ -30,16 +31,12 @@ export function UserRegisterPage() {
         ) : (
           <div className="mb-5">
             <Field id="existing-tool" label={t('register.selectTool')}>
-              <select
+              <ToolSelect
                 id="existing-tool"
                 value={selectedToolId}
-                onChange={(event) => setSelectedToolId(event.target.value)}
-                className={selectClassName}
-              >
-                {store.tools.map((tool) => (
-                  <option key={tool.id} value={tool.id}>{tool.code} - {tool.name}</option>
-                ))}
-              </select>
+                onValueChange={setSelectedToolId}
+                tools={store.tools.map((tool) => ({ ...tool, label: `${tool.code} - ${tool.name}` }))}
+              />
             </Field>
           </div>
         )}
