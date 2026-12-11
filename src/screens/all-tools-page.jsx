@@ -3,15 +3,16 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { BackButton } from '@/components/back-button.jsx'
 import { EmptyMessage } from '@/components/empty-message.jsx'
-import { inputClassName, selectClassName } from '@/components/form-input.jsx'
+import { inputClassName } from '@/components/form-input.jsx'
 import { ScreenHeading } from '@/components/screen-heading.jsx'
 import { ToolList } from '@/components/tool-list.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
 import { categoryLabel } from '@/helpers/translations.js'
 import { cn } from '@/helpers/common-helpers.js'
+import { AppSelect } from '@/components/shared-controls/app-select.jsx'
 
-const SEARCHABLE_FIELDS = ['name', 'code', 'brand', 'model', 'serialNumber']
+const SEARCHABLE_FIELDS = ['name', 'nameEn', 'nameMn', 'code', 'brand', 'model', 'serialNumber']
 
 export function AllToolsPage() {
   const { t } = useApp()
@@ -21,9 +22,9 @@ export function AllToolsPage() {
   const categoryId = searchParams.get('category') ?? ''
   const selectedCategory = store.categories.find((category) => category.id === categoryId)
 
-  function handleCategoryChange(event) {
+  function handleCategoryChange(value) {
     const next = new URLSearchParams(searchParams)
-    if (event.target.value) next.set('category', event.target.value)
+    if (value) next.set('category', value)
     else next.delete('category')
     setSearchParams(next)
   }
@@ -61,22 +62,15 @@ export function AllToolsPage() {
             className={cn(inputClassName, 'pl-9')}
           />
         </div>
-        <label htmlFor="category-filter" className="sr-only">
-          {t('form.category')}
-        </label>
-        <select
+        <AppSelect
           id="category-filter"
           value={categoryId}
-          onChange={handleCategoryChange}
-          className={cn(selectClassName, 'sm:w-56')}
-        >
-          <option value="">{t('allTools.allCategories')}</option>
-          {store.categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {categoryLabel(category, t)}
-            </option>
-          ))}
-        </select>
+          onValueChange={handleCategoryChange}
+          options={store.categories.map((category) => ({ value: category.id, label: categoryLabel(category, t) }))}
+          placeholder={t('allTools.allCategories')}
+          label={t('form.category')}
+          className="sm:w-56"
+        />
       </div>
 
       <p className="mb-3 text-sm text-muted-foreground tabular-nums">{t('allTools.count', { count: tools.length })}</p>

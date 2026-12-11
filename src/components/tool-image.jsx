@@ -3,7 +3,7 @@ import { cn } from '@/helpers/common-helpers.js'
 
 export function ToolImage({ photo, alt, className, size = 'small' }) {
   const imageSize = size === 'large'
-    ? 'aspect-[4/3] w-full'
+    ? 'aspect-[16/9] w-full'
     : 'size-14 shrink-0 rounded-xl border border-border/80 shadow-sm'
 
   if (photo) {

@@ -12,17 +12,17 @@ const navItems = [
   { to: '/history', labelKey: 'nav.history', icon: History },
 ]
 
-export function NavLinks({ layout, isAdmin }) {
+export function NavLinks({ layout, isAdmin, collapsed = false }) {
   const { t } = useApp()
   return <>{navItems.filter(({ to }) => to !== '/admin' || isAdmin).map(({ to, labelKey, icon: Icon, end }) => (
     <NavLink key={to} to={to} end={end} className={({ isActive }) => cn(
       'flex shrink-0 items-center gap-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-      layout === 'sidebar' ? 'rounded-xl px-3 py-2.5' : 'min-h-11 rounded-full border px-3 py-2',
+      layout === 'sidebar' ? (collapsed ? 'size-12 self-center justify-center rounded-full border border-border p-0 dark:border-white/15' : 'min-h-12 rounded-xl px-3 py-2.5') : 'min-h-11 rounded-full border px-3 py-2',
       layout === 'sidebar'
-        ? isActive ? 'bg-white/12 text-white shadow-sm ring-1 ring-inset ring-white/10' : 'text-slate-300 hover:bg-white/7 hover:text-white'
+        ? isActive ? 'bg-primary/10 text-primary shadow-sm ring-1 ring-inset ring-primary/15 dark:bg-white/12 dark:text-white dark:ring-white/10' : 'text-muted-foreground hover:bg-muted hover:text-foreground dark:text-slate-300 dark:hover:bg-white/7 dark:hover:text-white'
         : isActive ? 'border-primary bg-primary text-primary-foreground shadow-sm' : 'border-border bg-card/80 text-muted-foreground hover:bg-muted hover:text-foreground',
-    )}>
-      <Icon className="size-4" aria-hidden="true" />{t(labelKey)}
+    )} title={layout === 'sidebar' && collapsed ? t(labelKey) : undefined} aria-label={layout === 'sidebar' && collapsed ? t(labelKey) : undefined}>
+      <Icon className="size-4 shrink-0" aria-hidden="true" />{!(layout === 'sidebar' && collapsed) && t(labelKey)}
     </NavLink>
   ))}</>
 }

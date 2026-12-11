@@ -10,7 +10,7 @@ import { useApp } from '@/app-state/app-state.jsx'
 import { toToolInput, validateToolInput } from '@/helpers/tool-actions.js'
 
 const EMPTY_VALUES = {
-  name: '', brand: '', model: '', serialNumber: '', categoryId: '',
+  nameEn: '', nameMn: '', brand: '', model: '', serialNumber: '', categoryId: '',
   description: '', photo: null, exists: true, calibrationProvider: '',
   calibrationCertificateNumber: '', calibratedAt: '', calibrationValidUntil: '',
 }
@@ -87,7 +87,6 @@ export function ToolDetailsForm({ initialValues, categories, submitLabel, onSubm
           setField={setField}
           onAddCategory={onAddCategory}
           error={errorText('categoryId')}
-          errorProps={errorProps('categoryId')}
         />
         <CalibrationFields
           values={values}

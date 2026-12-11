@@ -25,3 +25,28 @@
 #main {
   background-image: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--primary) 5%, transparent), transparent 58%);
 }
+
+.dark .app-frame {
+  --background: #060b14;
+  --foreground: #edf4ff;
+  --card: rgb(12 25 44 / 82%);
+  --card-foreground: #edf4ff;
+  --popover: rgb(9 19 35 / 96%);
+  --popover-foreground: #edf4ff;
+  --secondary: #152b49;
+  --secondary-foreground: #e5efff;
+  --muted: #14243a;
+  --muted-foreground: #a5b5cb;
+  --accent: #17345a;
+  --accent-foreground: #f1f6ff;
+  --border: rgb(134 169 214 / 22%);
+  --input: rgb(145 175 214 / 28%);
+  --ring: #4f8cff;
+  color-scheme: dark;
+  background-color: #050912 !important;
+  background-image:
+    radial-gradient(ellipse at 52% 42%, rgb(19 78 159 / 34%), transparent 58%),
+    radial-gradient(ellipse at 8% 35%, rgb(13 58 132 / 25%), transparent 42%),
+    linear-gradient(145deg, #03060d 0%, #071426 54%, #030811 100%);
+  background-attachment: fixed;
+}

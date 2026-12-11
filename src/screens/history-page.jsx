@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { EmptyMessage } from '@/components/empty-message.jsx'
 import { ScreenHeading } from '@/components/screen-heading.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
+import { displayToolName } from '@/helpers/translations.js'
 import { useToolData } from '@/hooks/use-tool-data.js'
 import { cn } from '@/helpers/common-helpers.js'
 
@@ -16,7 +17,7 @@ const ACTION_STYLES = {
 }
 
 export function HistoryPage() {
-  const { t, formatDate } = useApp()
+  const { t, formatDate, language } = useApp()
   const { store } = useToolData()
   const [filter, setFilter] = useState('all')
 
@@ -63,11 +64,11 @@ export function HistoryPage() {
                 <p className="text-sm">
                   {activeToolCodes.has(entry.toolCode) ? (
                     <Link to={`/tools/${entry.toolCode}`} className="font-medium hover:underline">
-                      {entry.toolName}
+                      {displayToolName(entry, language)}
                     </Link>
                   ) : (
                     <span className="font-medium">
-                      {entry.toolName}{' '}
+                      {displayToolName(entry, language)}{' '}
                       <span className="font-normal text-muted-foreground">({t('history.removedTool')})</span>
                     </span>
                   )}{' '}

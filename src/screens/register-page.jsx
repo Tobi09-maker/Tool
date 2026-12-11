@@ -29,7 +29,9 @@ export function RegisterPage() {
     let categoryId = ''
     await commit((current) => {
       const next = addCategory(current, name)
-      if (next.categories.length > current.categories.length) categoryId = next.categories[0].id
+      if (next.categories.length > current.categories.length) {
+        categoryId = next.categories.find((category) => !current.categories.some((existing) => existing.id === category.id))?.id ?? ''
+      }
       return next
     })
     return categoryId

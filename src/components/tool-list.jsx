@@ -2,13 +2,13 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ToolImage } from '@/components/tool-image.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
-import { categoryLabel, formatDateOnly } from '@/helpers/translations.js'
+import { categoryLabel, displayToolName, formatDateOnly } from '@/helpers/translations.js'
 
 export function ToolList({ tools, categories, layout = 'list' }) {
   const { t, language } = useApp()
 
   return (
-    <ul className={layout === 'grid' ? 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3' : 'divide-y divide-border/80 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm shadow-slate-950/[0.035]'}>
+    <ul className={layout === 'grid' ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3' : 'divide-y divide-border/80 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm shadow-slate-950/[0.035]'}>
       {tools.map((tool) => {
         const category = categories.find((item) => item.id === tool.categoryId)
         const details = [tool.brand, tool.model].filter(Boolean).join(' ')
@@ -28,7 +28,7 @@ export function ToolList({ tools, categories, layout = 'list' }) {
                 />
                 <div className="flex min-w-0 flex-1 items-start justify-between gap-3 p-4 sm:p-5">
                   <div className="min-w-0">
-                    <p className="truncate text-base font-semibold tracking-tight transition-colors group-hover:text-primary">{tool.name}</p>
+                    <p className="truncate text-base font-semibold tracking-tight transition-colors group-hover:text-primary">{displayToolName(tool, language)}</p>
                     <p className="mt-1 truncate text-xs text-muted-foreground tabular-nums">
                       {tool.code}{details && ` · ${details}`}
                     </p>
@@ -53,7 +53,7 @@ export function ToolList({ tools, categories, layout = 'list' }) {
               >
                 <ToolImage photo={tool.photo} alt="" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold transition-colors group-hover:text-primary">{tool.name}</p>
+                  <p className="truncate text-sm font-semibold transition-colors group-hover:text-primary">{displayToolName(tool, language)}</p>
                   <p className="truncate text-xs text-muted-foreground tabular-nums">
                     {tool.code}
                     {details && ` · ${details}`}

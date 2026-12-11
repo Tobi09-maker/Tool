@@ -2,7 +2,7 @@ import { createId, formatToolCode } from './tool-actions.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
-export const DEFAULT_SETTINGS = { language: 'en', theme: 'system' }
+export const DEFAULT_SETTINGS = { language: 'en', theme: 'dark', themeDefaultMigrated: true }
 
 const SEED_USERS = [
   { id: 'user-demo', name: 'Demo User', email: 'demo@toolbox.local', phone: '', department: 'Operations', role: 'admin' },

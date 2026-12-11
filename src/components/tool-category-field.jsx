@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Button } from '@/components/shared-controls/button.jsx'
-import { Field, inputClassName, selectClassName } from '@/components/form-input.jsx'
+import { Field, inputClassName } from '@/components/form-input.jsx'
+import { AppSelect } from '@/components/shared-controls/app-select.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { categoryLabel } from '@/helpers/translations.js'
 
-export function ToolCategoryField({ categoryId, categories, setField, onAddCategory, error, errorProps }) {
+export function ToolCategoryField({ categoryId, categories, setField, onAddCategory, error }) {
   const { t } = useApp()
   const [newCategoryName, setNewCategoryName] = useState('')
   const [categoryError, setCategoryError] = useState('')
@@ -28,10 +29,8 @@ export function ToolCategoryField({ categoryId, categories, setField, onAddCateg
 
   return <div className={onAddCategory ? 'grid gap-4 md:col-span-2 md:grid-cols-[1fr_1fr_auto] md:items-end' : undefined}>
     <Field id="tool-categoryId" label={t('form.category')} error={error}>
-      <select id="tool-categoryId" value={categoryId ?? ''} onChange={(event) => setField('categoryId', event.target.value)} {...errorProps} className={selectClassName}>
-        <option value="">{t('form.select')}</option>
-        {categories.map((category) => <option key={category.id} value={category.id}>{categoryLabel(category, t)}</option>)}
-      </select>
+      <AppSelect id="tool-categoryId" value={categoryId ?? ''} onValueChange={(value) => setField('categoryId', value)} options={categories.map((category) => ({ value: category.id, label: categoryLabel(category, t) }))} placeholder={t('form.select')} invalid={Boolean(error)} />
+      {error && <p id="tool-categoryId-error" className="text-xs text-destructive">{error}</p>}
     </Field>
     {onAddCategory && <>
       <Field id="new-tool-category" label={t('categories.namePlaceholder')}>

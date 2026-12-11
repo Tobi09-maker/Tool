@@ -1,5 +1,11 @@
 export const mnApp = {
+    'admin.manageTools': 'Багаж удирдах',
+    'admin.manageToolsDescription': 'Бүртгэлтэй багаж харах, засах, устгах.',
     'form.name': 'Багажийн нэр',
+    'form.nameEn': 'Англи нэр (заавал биш)',
+    'form.nameMn': 'Монгол нэр (заавал биш)',
+    'form.nameEnPlaceholder': 'Жишээ нь: Cordless drill',
+    'form.nameMnPlaceholder': 'Жишээ нь: Утасгүй өрөм',
     'form.brand': 'Брэнд',
     'form.model': 'Загвар',
     'form.serial': 'Серийн дугаар',
@@ -20,7 +26,7 @@ export const mnApp = {
     'photo.invalid': 'Зургийн файл сонгоно уу.',
     'photo.failed': 'Зургийг боловсруулах боломжгүй байна.',
 
-    'validation.nameRequired': 'Багажийн нэрийг оруулна уу.',
+    'validation.nameRequired': 'Монгол эсвэл англи нэрийн аль нэгийг оруулна уу.',
     'validation.categoryRequired': 'Ангилал сонгоно уу.',
     'validation.existsRequired': 'Энэ багаж байгааг баталгаажуулна уу.',
     'validation.photoRequired': 'Багажийн зургийг оруулна уу.',

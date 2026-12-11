@@ -36,3 +36,12 @@ export function formatDateOnly(language, date) {
 export function categoryLabel(category, t) {
   return category.labelKey ? t(category.labelKey) : category.name
 }
+
+export function displayToolName(item, language = 'en') {
+  const english = item?.nameEn ?? item?.toolNameEn ?? ''
+  const mongolian = item?.nameMn ?? item?.toolNameMn ?? ''
+  const legacy = item?.name ?? item?.toolName ?? ''
+  return language === 'mn'
+    ? mongolian || english || legacy
+    : english || mongolian || legacy
+}

@@ -1,6 +1,18 @@
-import { stylesXml, worksheetXml } from '@/helpers/tool-register-sheet.js'
+import { registerPageCount, stylesXml, worksheetXml } from '@/helpers/tool-register-sheet.js'
 
 export function workbookFiles(tools, logoPng) {
+  const pageCount = registerPageCount(tools.length)
+  const basePageSize = Math.floor(tools.length / pageCount)
+  const remainder = tools.length % pageCount
+  let nextRow = 1
+  const logoAnchors = Array.from({ length: pageCount }, (_, page) => {
+    const pageToolCount = tools.length === 0 ? 15 : basePageSize + (page < remainder ? 1 : 0)
+    const logoRow = nextRow
+    const lastToolRow = nextRow + 9 + pageToolCount - 1
+    const pageEndRow = lastToolRow + 2
+    nextRow = pageEndRow + 1
+    return `<xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>9500</xdr:colOff><xdr:row>${logoRow}</xdr:row><xdr:rowOff>19050</xdr:rowOff></xdr:from><xdr:ext cx="558800" cy="685800"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${page + 1}" name="HASU DAYAN logo ${page + 1}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="558800" cy="685800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`
+  }).join('')
   const workbook = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Багажны бүртгэл" sheetId="1" r:id="rId1"/></sheets></workbook>`
   const workbookRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -9,7 +21,7 @@ export function workbookFiles(tools, logoPng) {
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>`
   const drawing = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <xdr:oneCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>9500</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>19050</xdr:rowOff></xdr:from><xdr:ext cx="558800" cy="685800"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="HASU DAYAN logo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="558800" cy="685800"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>
+  ${logoAnchors}
 </xdr:wsDr>`
   const drawingRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/logo.png"/></Relationships>`

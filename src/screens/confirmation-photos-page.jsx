@@ -5,9 +5,10 @@ import { BackButton } from '@/components/back-button.jsx'
 import { ScreenHeading } from '@/components/screen-heading.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
+import { displayToolName } from '@/helpers/translations.js'
 
 export function ConfirmationPhotosPage() {
-  const { t } = useApp()
+  const { t, language } = useApp()
   const { store } = useToolData()
   const currentUser = store.users.find((user) => user.id === store.currentUserId)
   if (currentUser?.role !== 'admin') return <Navigate to="/" replace />
@@ -22,7 +23,7 @@ export function ConfirmationPhotosPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {tools.map((tool) => (
             <Link key={tool.id} to={`/tools/${tool.code}`} className="interactive-card rounded-2xl border border-border bg-card p-4 shadow-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <p className="truncate text-sm font-semibold">{tool.name}</p>
+              <p className="truncate text-sm font-semibold">{displayToolName(tool, language)}</p>
               <p className="mb-3 mt-1 text-xs text-muted-foreground">{tool.code}</p>
               <div className="grid grid-cols-2 gap-3">
                 <Photo label={t('toolDetails.mainPhoto')} image={tool.photo} />

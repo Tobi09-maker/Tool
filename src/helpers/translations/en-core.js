@@ -24,6 +24,8 @@ export const enCore = {
     'nav.profile': 'Profile',
     'nav.settings': 'Settings',
     'admin.title': 'Admin',
+    'admin.manageTools': 'Manage tools',
+    'admin.manageToolsDescription': 'View, edit and delete registered tools.',
     'admin.description': 'Manage users and register tools.',
     'admin.usersDescription': 'Add, review and manage people who can use the toolbox.',
     'accounts.title': 'Account management',

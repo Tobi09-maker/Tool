@@ -5,11 +5,12 @@ import { ToolDetailsForm } from '@/components/tool-details-form.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
 import { confirmToolPresent } from '@/helpers/tool-actions.js'
+import { displayToolName } from '@/helpers/translations.js'
 import { Field } from '@/components/form-input.jsx'
 import { ToolSelect } from '@/components/shared-controls/tool-select.jsx'
 
 export function UserRegisterPage() {
-  const { t } = useApp()
+  const { t, language } = useApp()
   const navigate = useNavigate()
   const { store, commit } = useToolData()
   const [selectedToolId, setSelectedToolId] = useState(store.tools[0]?.id ?? '')
@@ -35,7 +36,7 @@ export function UserRegisterPage() {
                 id="existing-tool"
                 value={selectedToolId}
                 onValueChange={setSelectedToolId}
-                tools={store.tools.map((tool) => ({ ...tool, label: `${tool.code} - ${tool.name}` }))}
+                tools={store.tools.map((tool) => ({ ...tool, label: `${tool.code} - ${displayToolName(tool, language)}` }))}
               />
             </Field>
           </div>

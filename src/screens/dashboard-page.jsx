@@ -4,13 +4,13 @@ import { ScreenHeading } from '@/components/screen-heading.jsx'
 import { StatisticsCard } from '@/components/statistics-card.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
-import { categoryLabel } from '@/helpers/translations.js'
+import { categoryLabel, displayToolName } from '@/helpers/translations.js'
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 const RECENT_LIMIT = 5
 
 export function DashboardPage() {
-  const { t, formatDate } = useApp()
+  const { t, formatDate, language } = useApp()
   const { store } = useToolData()
 
   const weekAgo = Date.now() - WEEK_MS
@@ -74,7 +74,7 @@ export function DashboardPage() {
               {recentEntries.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-4 py-2.5 text-sm">
                   <span className="min-w-0 truncate">
-                    <span className="font-medium">{entry.toolName}</span>{' '}
+                    <span className="font-medium">{displayToolName(entry, language)}</span>{' '}
                     <span className="text-muted-foreground tabular-nums">{entry.toolCode}</span>
                   </span>
                   <span className="shrink-0 text-xs text-muted-foreground">

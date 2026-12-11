@@ -1,5 +1,9 @@
 export const enApp = {
     'form.name': 'Tool name',
+    'form.nameEn': 'English name (optional)',
+    'form.nameMn': 'Mongolian name (optional)',
+    'form.nameEnPlaceholder': 'e.g. Cordless drill',
+    'form.nameMnPlaceholder': 'e.g. Утасгүй өрөм',
     'form.brand': 'Brand',
     'form.model': 'Model',
     'form.serial': 'Serial number',
@@ -20,7 +24,7 @@ export const enApp = {
     'photo.invalid': 'Please choose an image file.',
     'photo.failed': 'The photo could not be processed.',
 
-    'validation.nameRequired': 'Enter a tool name.',
+    'validation.nameRequired': 'Enter a name in at least one language.',
     'validation.categoryRequired': 'Choose a category.',
     'validation.existsRequired': 'Confirm that this tool is present.',
     'validation.photoRequired': 'Add a photo of the tool.',

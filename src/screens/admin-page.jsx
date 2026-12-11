@@ -1,4 +1,4 @@
-import { ArrowRight, Camera, Download, FileSpreadsheet, PlusCircle, Users } from 'lucide-react'
+import { ArrowRight, Boxes, Camera, Download, FileSpreadsheet, PlusCircle, Users } from 'lucide-react'
 import { Link, Navigate } from 'react-router-dom'
 import { BackButton } from '@/components/back-button.jsx'
 import { Button } from '@/components/shared-controls/button.jsx'
@@ -8,6 +8,7 @@ import { useToolData } from '@/hooks/use-tool-data.js'
 import { downloadToolRegister } from '@/helpers/tool-register-export.js'
 
 const adminLinks = [
+  { to: '/all-tools', labelKey: 'admin.manageTools', descriptionKey: 'admin.manageToolsDescription', icon: Boxes },
   { to: '/admin/accounts', labelKey: 'accounts.title', descriptionKey: 'admin.usersDescription', icon: Users },
   { to: '/register', labelKey: 'dashboard.registerTool', descriptionKey: 'admin.registerDescription', icon: PlusCircle },
   { to: '/admin/confirmation-photos', labelKey: 'admin.confirmationPhotos', descriptionKey: 'admin.confirmationPhotosDescription', icon: Camera },

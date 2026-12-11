@@ -11,8 +11,12 @@ export function formatToolCode(sequence) {
 const clean = (value) => (typeof value === 'string' ? value.trim() : '')
 
 export function toToolInput(values) {
+  const nameEn = clean(values.nameEn)
+  const nameMn = clean(values.nameMn)
   return {
-    name: clean(values.name),
+    name: nameEn || nameMn || (values.nameEn === undefined && values.nameMn === undefined ? clean(values.name) : ''),
+    nameEn,
+    nameMn,
     brand: clean(values.brand),
     model: clean(values.model),
     serialNumber: clean(values.serialNumber),
@@ -29,7 +33,7 @@ export function toToolInput(values) {
 
 export function validateToolInput(input, { requireProof = false } = {}) {
   const errors = {}
-  if (!requireProof && !input.name) errors.name = 'validation.nameRequired'
+  if (!requireProof && !input.nameEn && !input.nameMn && !input.name) errors.name = 'validation.nameRequired'
   if (!requireProof && !input.categoryId) errors.categoryId = 'validation.categoryRequired'
   if (requireProof && !input.exists) errors.exists = 'validation.existsRequired'
   if (requireProof && !input.photo) errors.photo = 'validation.photoRequired'
@@ -69,11 +73,14 @@ export function registerTool(store, input) {
       toolId: tool.id,
       toolCode: tool.code,
       toolName: tool.name,
+      toolNameEn: tool.nameEn,
+      toolNameMn: tool.nameMn,
     }),
   }
 }
 
 export function updateTool(store, toolId, input) {
+  if (store.users.find((user) => user.id === store.currentUserId)?.role !== 'admin') return store
   const existing = store.tools.find((tool) => tool.id === toolId)
   if (!existing) return store
   const updated = { ...existing, ...input, updatedAt: new Date().toISOString() }
@@ -85,6 +92,8 @@ export function updateTool(store, toolId, input) {
       toolId,
       toolCode: existing.code,
       toolName: updated.name,
+      toolNameEn: updated.nameEn,
+      toolNameMn: updated.nameMn,
     }),
   }
 }
@@ -103,11 +112,14 @@ export function confirmToolPresent(store, toolId, photo) {
       toolId,
       toolCode: existing.code,
       toolName: existing.name,
+      toolNameEn: existing.nameEn,
+      toolNameMn: existing.nameMn,
     }),
   }
 }
 
 export function deleteTool(store, toolId) {
+  if (store.users.find((user) => user.id === store.currentUserId)?.role !== 'admin') return store
   const existing = store.tools.find((tool) => tool.id === toolId)
   if (!existing) return store
   return {

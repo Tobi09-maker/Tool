@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/shared-controls/button.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
-import { formatDateOnly } from '@/helpers/translations.js'
+import { displayToolName, formatDateOnly } from '@/helpers/translations.js'
 import { getNotificationPermission, NOTIFICATION_DATE_KEY } from '@/helpers/calibration-notifications.js'
 
 const REMINDER_WINDOW_DAYS = 4
@@ -57,8 +57,8 @@ export function CalibrationReminders({ tools }) {
       if (window.localStorage.getItem(NOTIFICATION_DATE_KEY) === today) return
       const lines = reminders.slice(0, 4).map(({ tool, days }) => (
         days === 0
-          ? t('calibration.notificationToday', { name: tool.name })
-          : t('calibration.notificationInDays', { name: tool.name, days })
+          ? t('calibration.notificationToday', { name: displayToolName(tool, language) })
+          : t('calibration.notificationInDays', { name: displayToolName(tool, language), days })
       ))
       if (reminders.length > 4) lines.push(t('calibration.notificationMore', { count: reminders.length - 4 }))
       window.localStorage.setItem(NOTIFICATION_DATE_KEY, today)
@@ -111,7 +111,7 @@ export function CalibrationReminders({ tools }) {
               {reminders.map(({ tool, days }) => (
                 <li key={tool.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                   <Link to={`/tools/${tool.code}`} className="font-medium underline decoration-primary/40 underline-offset-2 hover:text-primary">
-                    {tool.name}
+                    {displayToolName(tool, language)}
                   </Link>
                   <span className="text-muted-foreground">
                     {days === 0

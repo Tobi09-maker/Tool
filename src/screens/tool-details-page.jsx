@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/shared-controls/button.jsx'
 import { ToolPhotoGallery } from '@/components/tool-photo-gallery.jsx'
 import { useApp } from '@/app-state/app-state.jsx'
 import { useToolData } from '@/hooks/use-tool-data.js'
-import { categoryLabel, formatDateOnly } from '@/helpers/translations.js'
+import { categoryLabel, displayToolName, formatDateOnly } from '@/helpers/translations.js'
 import { deleteTool } from '@/helpers/tool-actions.js'
 
 function getCalibrationStatus(validUntil) {
@@ -28,6 +28,8 @@ export function ToolDetailsPage() {
   const navigate = useNavigate()
   const { t, formatDate, language } = useApp()
   const { store, commit } = useToolData()
+  const currentUser = store.users.find((user) => user.id === store.currentUserId)
+  const isAdmin = currentUser?.role === 'admin'
   const tool = store.tools.find((item) => item.code === code)
 
   if (!tool) return <MissingToolMessage />
@@ -35,6 +37,8 @@ export function ToolDetailsPage() {
   const category = store.categories.find((item) => item.id === tool.categoryId)
   const fields = [
     [t('toolDetails.code'), tool.code],
+    ...(tool.nameEn ? [[t('form.nameEn'), tool.nameEn]] : []),
+    ...(tool.nameMn ? [[t('form.nameMn'), tool.nameMn]] : []),
     [t('toolDetails.brand'), tool.brand || '—'],
     [t('toolDetails.model'), tool.model || '—'],
     [t('toolDetails.serial'), tool.serialNumber || '—'],
@@ -61,9 +65,9 @@ export function ToolDetailsPage() {
       <div className="mb-4"><BackButton to="/all-tools" /></div>
 
       <ScreenHeading
-        title={tool.name}
+        title={displayToolName(tool, language)}
         description={tool.code}
-        actions={
+        actions={isAdmin && (
           <>
             <Link to={`/tools/${tool.code}/edit`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>
               <Pencil aria-hidden="true" />
@@ -76,7 +80,7 @@ export function ToolDetailsPage() {
               onConfirm={handleDelete}
             />
           </>
-        }
+        )}
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,20rem)_1fr]">

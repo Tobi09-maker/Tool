@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ScreenHeading } from '@/components/screen-heading.jsx'
 import { ToolDetailsForm } from '@/components/tool-details-form.jsx'
 import { MissingToolMessage } from '@/components/missing-tool-message.jsx'
@@ -12,10 +12,10 @@ export function EditToolPage() {
   const { t } = useApp()
   const { store, commit } = useToolData()
   const currentUser = store.users.find((user) => user.id === store.currentUserId)
-  const requireProof = currentUser?.role !== 'admin'
   const tool = store.tools.find((item) => item.code === code)
 
   if (!tool) return <MissingToolMessage />
+  if (currentUser?.role !== 'admin') return <Navigate to={`/tools/${code}`} replace />
 
   async function handleSave(input) {
     await commit((current) => updateTool(current, tool.id, input))
@@ -29,6 +29,8 @@ export function EditToolPage() {
         <ToolDetailsForm
           initialValues={{
             name: tool.name,
+            nameEn: tool.nameEn ?? (!tool.nameMn && !/[А-Яа-яЁёӨөҮү]/u.test(tool.name ?? '') ? tool.name ?? '' : ''),
+            nameMn: tool.nameMn ?? (!tool.nameEn && /[А-Яа-яЁёӨөҮү]/u.test(tool.name ?? '') ? tool.name ?? '' : ''),
             brand: tool.brand,
             model: tool.model,
             serialNumber: tool.serialNumber,
@@ -45,7 +47,6 @@ export function EditToolPage() {
           submitLabel={t('common.save')}
           onSubmit={handleSave}
           onCancel={() => navigate(`/tools/${tool.code}`)}
-          requireProof={requireProof}
         />
       </section>
     </>
